@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal positive scalar inputs produce identical means. The reduced ratio at the real argument zero takes the removable value one. The zero parameter of the scalar power mean is the geometric mean.",
+      "clause": "forward-ratio",
+      "conclusion": "The target tests the forward ratio of the logarithmic mean to the power mean at twice the real variable. This is exactly the comparison posed in Remark 3.8(i).",
+      "definitions": "Section 1 defines the logarithmic and binomial means. Proposition 3.7 computes the ratio with the logarithmic mean as numerator. The real sinh and cosh expressions in the target have the same exponents and factors.",
+      "dependencies": "The scalar definitions follow page 1 and the explicit reduction follows Proposition 3.7 on pages 12 and 13. The Lean target uses the corresponding Mathlib real functions directly.",
+      "hypotheses": "Both means are symmetric and homogeneous. In the requested interval the parameter is positive, and the hyperbolic cosine of every real argument is positive.",
+      "nonvacuity": "The two means are defined on all positive scalar pairs, including equal pairs. At a nonzero real argument the denominator of the reduced ratio is nonzero for every admissible parameter.",
+      "quantifiers": "The scalar means have positive real arguments and a real parameter. The reduced kernel has one real argument for every fixed positive parameter in the requested interval.",
+      "scope_and_credit": "Credit for the original comparison belongs to Shigeru Furuichi and Mehdi Eghbali Amlashi. The pinned dossier later answers the question for this forward ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch at zero supplies the continuous value of the quotient. For every nonzero real argument and admissible parameter the denominator has two nonzero factors.",
+      "clause": "base-and-zero",
+      "conclusion": "Away from the argument zero the target uses exactly the source quotient. At zero the resulting real number is one, matching the normalized ratio of the two means.",
+      "definitions": "The positive real power in the denominator is represented by Real.rpow applied to Real.cosh of the product of parameter and argument. The zero branch returns one explicitly.",
+      "dependencies": "The zero value comes from the scalar means at equal arguments and the continuous extension of the hyperbolic ratio. Mathlib real arithmetic and functions express these quantities.",
+      "hypotheses": "Hyperbolic cosine on the real line is strictly positive, so real exponentiation is defined on a positive base. The parameter is nonzero by its positive lower bound.",
+      "nonvacuity": "Zero is among the arguments occurring in every diagonal matrix entry, and nonzero differences occur among arbitrary finite real samples.",
+      "quantifiers": "The kernel is a real-valued function defined for every real argument and for each parameter satisfying the two strict inequalities.",
+      "scope_and_credit": "The normalization and real power recover the authors’ forward kernel from Proposition 3.7. No holomorphic extension is included as a premise of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty finite matrix is allowed and causes no failed test. Repeated points and zero differences are covered by the normalized kernel value one.",
+      "clause": "finite-matrix-criterion",
+      "conclusion": "The parenthesized universal statement says that every such complex matrix is positive semidefinite, which is the stated meaning of positive definiteness.",
+      "definitions": "Each matrix entry is the complex coercion of the real ratio at the difference of the column sample and row sample. Matrix.PosSemidef expresses complex positive semidefiniteness.",
+      "dependencies": "The Hiai–Kosaki ratio criterion is cited in Section 3 of the source. The pinned FiniteInversePoissonCriterion.PositiveDefinite uses the identical complex finite-matrix quantification.",
+      "hypotheses": "Only the finite natural size and arbitrary real sample points enter the kernel test. There is no ordering or distinctness assumption on the points.",
+      "nonvacuity": "A one-point sample tests the diagonal entry one. Larger finite samples are unrestricted, allowing the criterion to distinguish positive definite and non-positive-definite functions.",
+      "quantifiers": "Positive definiteness quantifies universally over every natural dimension and all functions from its finite index type to the real line, with every entry included.",
+      "scope_and_credit": "The paper states this ratio criterion in the general setting of symmetric homogeneous means. The formal finite-matrix formulation faithfully expresses that condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one half are excluded by strict bounds. One third is included, as are every real parameter strictly between one third and one half.",
+      "clause": "parameter-domain-and-conclusion",
+      "conclusion": "The target proves that the set requested by the authors is empty. By classical logic, negating the universal matrix criterion is equivalent to existence of a finite size and sample points with a failed test.",
+      "definitions": "The local ratio is the logarithmic mean divided by the power mean at the exponential pair, with the same removable value at zero as the displayed formula.",
+      "dependencies": "The original question appears in Remark 3.8(i), page 13. The complete written negative answer appears in the pinned Trureturing dossier lines 135 through 142.",
+      "hypotheses": "The only parameter restrictions are positivity and the strict upper bound of one half. The known failure interval below or at one third remains part of the requested domain.",
+      "nonvacuity": "The interval contains real parameters such as one quarter and two fifths. The source already excludes the former and leaves the latter within its remaining question.",
+      "quantifiers": "The outer universal quantifier ranges over every real parameter strictly above zero and strictly below one half. For each parameter it denies the full universal finite-matrix test.",
+      "scope_and_credit": "Furuichi and Eghbali Amlashi asked the classification. The dossier supplies the later answer on the whole interval. The independently stated bridge-mean conjecture in Remark 3.2(i) has a different ratio and parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source also excludes the zero parameter from the forward norm order, although the original question explicitly starts above zero. The known positive comparison includes exactly the endpoint one half.",
+      "clause": "norm-scope-and-known-ranges",
+      "conclusion": "Proposition 3.7 establishes the forward comparison from one half upward. Remark 3.8(i) records the failure up to one third. The target supplies the negative answer on the entire requested open interval.",
+      "definitions": "The paper defines the matrix means using spectral decompositions and states equivalence between the universal norm order and positive definiteness of the scalar ratio.",
+      "dependencies": "The source states the norm equivalence in Section 3 and computes the relevant forward ratio in Proposition 3.7. The target uses the equivalent kernel criterion and imports Mathlib.",
+      "hypotheses": "The real base is positive and the zero argument is normalized. The paper’s previously established ranges are mathematical context for the classification and add no premise to the finite-matrix test.",
+      "nonvacuity": "The universal criterion ranges over every finite choice of samples, and the original open interval contains both an already excluded portion and the previously unresolved portion.",
+      "quantifiers": "Section 3 considers all natural matrix sizes, all pairs of complex positive semidefinite matrices of that size, every complex matrix of the same size, and every unitarily invariant norm.",
+      "scope_and_credit": "The original authors receive credit for the known bounds and for posing the remaining classification. The fixed dossier receives credit for the later written solution, distinct from a formal proof submission.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a29bdb69caa5b318b020af7d08fe03747f61c463610382a874e48a838f72a53",
+  "repository": "lean4human/L4H-20261211-031711-4C35-LogarithmicMeanPowerMeanCriticalParameter",
+  "reviewer_operation": "site-review-RkSOQbNuuiBfPeWhYQUBfiEnOWW42eTz5Q-QV-wXwKw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper explicitly asks in Remark 3.8(i) which parameters strictly between zero and one half permit the logarithmic mean to be below the power mean in the unitarily invariant norm order. Section 1 and Proposition 3.7 establish the displayed scalar means and forward ratio. Section 3 gives the universal norm and positive definite ratio criteria. The later written proof in the pinned Trureturing dossier settles the entire interval in the negative, including the previously excluded portion. The frozen manuscript and Lean encode exactly that empty-set answer using the all-dimensions, all-real-samples complex matrix criterion and its negation for each admissible parameter. The separately numbered bridge-mean conjecture uses a different kernel and parameter.",
+  "source_digest": "4c87158044b17572aa4ee317f5bafa622e78a823d877c408b0ee6651da2d928f",
+  "target_id": "proposition"
+}

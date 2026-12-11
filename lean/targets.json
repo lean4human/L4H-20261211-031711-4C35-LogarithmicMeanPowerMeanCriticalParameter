@@ -24,6 +24,30 @@
           "value": "本题确定幂平均在所有酉不变范数下支配对数平均的最优参数边界。目标用任意有限实采样点的矩阵判据表述所问区间内的失败结论。"
         }
       },
+      "review": {
+        "boundary_cases": "At equal scalar inputs the means agree. The kernel takes one at zero. The endpoints zero and one half are excluded by the original question, while one third belongs to it. The zero size and repeated samples are allowed.",
+        "correspondence": {
+          "conclusion": "Every parameter in the original open interval fails the forward comparison, so the requested parameter set is empty. Each such failure means some finite complex sample matrix fails positive semidefiniteness.",
+          "correspondence": "The real ratio, its value one at zero, the positive real exponent base, the complex matrix coercion, and the two strict parameter bounds correspond directly to the frozen Lean definition.",
+          "definitions": "Section 1 defines the logarithmic and power means. Section 3 defines the order through a positive definite ratio, and Proposition 3.7 computes the hyperbolic expression for its forward ratio.",
+          "hypotheses": "The parameter is real and lies strictly between zero and one half. All kernel arguments and sampled coordinates are real, and every finite natural dimension is allowed.",
+          "reviewer": "site-review-RkSOQbNuuiBfPeWhYQUBfiEnOWW42eTz5Q-QV-wXwKw",
+          "scope": "The complete classification in Remark 3.8(i) is represented. The source proves the forward order from one half upward, and the earlier exclusion through one third is retained inside the requested interval.",
+          "source_statement": "Remark 3.8(i) on page 13 asks for the logarithmic mean to power mean comparison for positive real parameters strictly below one half."
+        },
+        "dependencies": "Mathlib provides the real hyperbolic functions, real powers, complex coercion and matrix positive semidefiniteness. The equivalence with the norm order is given by the source in Section 3.",
+        "domains": "Positive real scalar inputs for the original means, real parameters and real kernel arguments, all natural finite sample dimensions, and complex positive semidefinite matrices in the kernel criterion.",
+        "evidence": {
+          "audit_sha256": "acaa45dad3b9a48dc29c38f1ff1dc44f8c212f1570b46337840cb00870440ce1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a29bdb69caa5b318b020af7d08fe03747f61c463610382a874e48a838f72a53"
+        },
+        "nonvacuity": "The parameter interval is nonempty and the kernel is well-defined everywhere on the real line for every such parameter. The finite test ranges over arbitrary real sample tuples, including distinct points.",
+        "preparer": "site-publication-8c56f2fed0df53b39f5307f6939c2659a2769e3c",
+        "reviewer": "site-review-RkSOQbNuuiBfPeWhYQUBfiEnOWW42eTz5Q-QV-wXwKw",
+        "source_sha256": "4c87158044b17572aa4ee317f5bafa622e78a823d877c408b0ee6651da2d928f",
+        "target_digest": "26e8d3ffe83bd1365a4c114154b23ba656c0152fa89776d11ab35b44c741d4f4"
+      },
       "source": {
         "authors": [
           "Shigeru Furuichi",
@@ -35,7 +59,7 @@
         "revision": "8c56f2fed0df53b39f5307f6939c2659a2769e3c",
         "sha256": "4c87158044b17572aa4ee317f5bafa622e78a823d877c408b0ee6651da2d928f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "26e8d3ffe83bd1365a4c114154b23ba656c0152fa89776d11ab35b44c741d4f4"
     }
   }
