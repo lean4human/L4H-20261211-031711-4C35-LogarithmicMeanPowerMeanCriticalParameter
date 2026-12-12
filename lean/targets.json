@@ -32,11 +32,11 @@
         "locator": "Section 3, Remark 3.8, part (i), page 13 of the second arXiv version of On bounds of logarithmic mean and mean inequality chain.",
         "path": "README.md",
         "prior_credit": "Furuichi and Eghbali Amlashi posed the forward comparison and recorded the previously excluded range. The pinned Trureturing dossier gives a written solution for the whole requested interval by applying an imaginary-axis bound.",
-        "revision": "8c56f2fed0df53b39f5307f6939c2659a2769e3c",
-        "sha256": "4c87158044b17572aa4ee317f5bafa622e78a823d877c408b0ee6651da2d928f"
+        "revision": "82ecccfc259f99b51253f2960335e823634456bb",
+        "sha256": "800e6ff90a6b17089cc96303d89ff6c5f5af7143a2110f3b9fe038845c3261e6"
       },
       "state": "preparing",
-      "target_digest": "26e8d3ffe83bd1365a4c114154b23ba656c0152fa89776d11ab35b44c741d4f4"
+      "target_digest": "5dd2d2a7e0a8d30096e4cd154972f37e64cd95d4440544fe2c2a35f8586d67aa"
     }
   }
 }
