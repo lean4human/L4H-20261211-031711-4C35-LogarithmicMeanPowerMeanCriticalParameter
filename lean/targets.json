@@ -24,6 +24,30 @@
           "value": "本题确定幂平均在所有酉不变范数下支配对数平均的最优参数边界。目标用任意有限实采样点的矩阵判据表述所问区间内的失败结论。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal positive arguments give the common mean value. The kernel equals one at zero. Zero and one half are excluded as parameters, and one third is included. The empty sample matrix is positive semidefinite, and repeated points are allowed.",
+        "correspondence": {
+          "conclusion": "The admissible parameter set is empty. For each parameter in the requested interval, the positive definiteness test fails on some finite sample matrix.",
+          "correspondence": "The real forward ratio agrees with the frozen piecewise kernel, including its value at zero. The source norm comparison is equivalent to positive semidefiniteness of every finite sample matrix, and the Lean proposition negates that whole test at each parameter.",
+          "definitions": "Section One defines the two scalar means on positive real inputs, with their continuous cases. Section Three gives the positive definite ratio criterion. Proposition Three dot Seven computes the forward kernel.",
+          "hypotheses": "Every real parameter strictly between zero and one half is considered. The matrix criterion uses arbitrary finite natural sizes and arbitrary real sample tuples and tests positive semidefiniteness over the complex numbers.",
+          "reviewer": "site-review-HGWfpiwDGI8H8Q2LmIEyQB5j7xSAZarmFC-bpZzerrs",
+          "scope": "The target covers Remark Three dot Eight, part one, with the full interval stated in its opening sentence. Proposition Three dot Seven supplies the adjacent positive range. The comparison of the bridge mean with the logarithmic mean and the two-parameter Heron comparison are separate questions.",
+          "source_statement": "Section Three, Remark Three dot Eight, part one, asks when the logarithmic mean is below the power mean in the norm order for a positive real parameter strictly below one half."
+        },
+        "dependencies": "The source gives the norm-to-kernel equivalence in Section Three. Mathlib supplies the real powers, hyperbolic functions, complex coercion and positive semidefinite matrix predicate. ComplexOrder supplies the complex order used by the matrix predicate.",
+        "domains": "The means use positive real inputs. The kernel inputs and exponent parameter are real. The sample family is a real function on a finite natural index type and its matrix entries are complex scalar embeddings.",
+        "evidence": {
+          "audit_sha256": "ef68dc84aad4c59f0726a63825a9f95d6b89bcbfa56090d69cdd6774b33436b2",
+          "owner_pull_request": 2,
+          "proposal_sha256": "fca4374032ca9d7dba5755f41e4209433af7d8a82211e554a900ff94264687f0"
+        },
+        "nonvacuity": "The open interval contains one quarter. Hyperbolic cosine is strictly positive on the real line and the zero branch defines the kernel at the removable point. A witness must come from a finite sample family and can depend on the parameter.",
+        "preparer": "site-publication-82ecccfc259f99b51253f2960335e823634456bb",
+        "reviewer": "site-review-HGWfpiwDGI8H8Q2LmIEyQB5j7xSAZarmFC-bpZzerrs",
+        "source_sha256": "800e6ff90a6b17089cc96303d89ff6c5f5af7143a2110f3b9fe038845c3261e6",
+        "target_digest": "5dd2d2a7e0a8d30096e4cd154972f37e64cd95d4440544fe2c2a35f8586d67aa"
+      },
       "source": {
         "authors": [
           "Shigeru Furuichi",
@@ -35,7 +59,7 @@
         "revision": "82ecccfc259f99b51253f2960335e823634456bb",
         "sha256": "800e6ff90a6b17089cc96303d89ff6c5f5af7143a2110f3b9fe038845c3261e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5dd2d2a7e0a8d30096e4cd154972f37e64cd95d4440544fe2c2a35f8586d67aa"
     }
   }
