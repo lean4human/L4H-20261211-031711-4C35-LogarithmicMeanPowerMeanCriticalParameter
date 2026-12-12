@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At equal arguments the means both give the common value. At t equal to zero this yields the branch one. The power mean at parameter zero is the geometric mean by continuity.",
+      "clause": "forward-ratio",
+      "conclusion": "The computed ratio has the logarithmic mean in the numerator and the power mean in the denominator. Lean implements this expression with Real.rpow.",
+      "definitions": "For nonzero t the scalar means at the stated arguments share the factor exp(t). Cancelling it gives the hyperbolic sine numerator and the product of t with the real power of hyperbolic cosine in the denominator.",
+      "dependencies": "Section One supplies the scalar means, while the proof of Proposition Three dot Seven supplies the ratio. Mathlib supplies the corresponding real operations.",
+      "hypotheses": "The original means use positive a and b. The arguments exp(2t) and one are positive for all real t, and the kernel calculation divides by a nonzero p.",
+      "nonvacuity": "The real hyperbolic cosine is positive, and t is nonzero on the quotient branch, so the normalizations define values at every real argument.",
+      "quantifiers": "The kernel is defined for every real t once a real parameter p in the specified open interval is chosen.",
+      "scope_and_credit": "Furuichi and Eghbali Amlashi give the forward formula in Proposition Three dot Seven. The eta kernel defined nearby has the power mean in the numerator and belongs to the reverse comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is permitted as a kernel argument even though zero is outside the parameter interval. Equal samples use this diagonal value.",
+      "clause": "positive-base-and-zero",
+      "conclusion": "The piecewise Lean definition supplies the continuous value explicitly and uses the ordinary real power on the positive base everywhere else.",
+      "definitions": "The real exponent is the reciprocal of p. At zero, the quotient of the hyperbolic sine by its argument has limit one, and the hyperbolic cosine factor tends to one.",
+      "dependencies": "The zero branch is justified by the scalar means at equal inputs or the standard real limits. Mathlib implements the selected operations.",
+      "hypotheses": "The lower bound makes p nonzero, and a real hyperbolic cosine is strictly positive with any real input.",
+      "nonvacuity": "Every sample difference has a kernel value. In a nonempty sample matrix each diagonal entry is one.",
+      "quantifiers": "For each admissible p the positivity of the exponent base holds at every real t, including t equal to zero.",
+      "scope_and_credit": "The normalization matches the means as defined by the paper and the written Trureturing proof of the forward comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matrix passes and does not furnish a witness. Repeated points use the branch at zero. Symmetry makes the sign convention for the difference immaterial.",
+      "clause": "finite-matrix-criterion",
+      "conclusion": "When every complex sample matrix is positive semidefinite, the kernel is positive definite in the source criterion. Negating that condition produces a failing finite matrix.",
+      "definitions": "The matrix entry is the complex embedding of the real forward ratio at the column sample minus the row sample. ComplexOrder gives the usual nonnegative quadratic form for a Hermitian complex matrix.",
+      "dependencies": "Section Three identifies the positive semidefinite ratio matrices. Positive homogeneity changes the ratios at positive scalar pairs to a function of log differences. Mathlib provides Matrix.PosSemidef.",
+      "hypotheses": "All samples are real, and the finite matrix is square of size n. Neither the paper criterion nor the target requires the sample points to be distinct.",
+      "nonvacuity": "Any finite tuple can be used in the test. The one-point test is positive because the diagonal value is one, so the test does not manufacture a failure at zero.",
+      "quantifiers": "The positive definiteness test quantifies over every natural n and every function from Fin n to the reals, exactly the finite real sampling families.",
+      "scope_and_credit": "This is the finite form of the Hiai and Kosaki criterion used by Furuichi and Eghbali Amlashi. The replacement opens the complex order scope to interpret that predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither zero nor one half is a target parameter. The paper proves the positive forward comparison beginning at one half and discusses zero separately.",
+      "clause": "parameter-domain-and-conclusion",
+      "conclusion": "For each admissible p the universal test fails, equivalently some size and real sample tuple yield a matrix that is not positive semidefinite.",
+      "definitions": "The admissible set consists of those parameters for which the forward logarithmic-to-power kernel is positive definite. The target states that the set is empty.",
+      "dependencies": "Classical quantifier negation gives the finite-witness reading. The source norm equivalence identifies the resulting failure with failure of the requested comparison.",
+      "hypotheses": "The two Lean inequalities are strict. One third and smaller strictly positive parameters remain in the requested interval.",
+      "nonvacuity": "The interval contains real parameters such as one quarter. The counterexample quantifiers sit inside the parameter quantifier and do not impose any uniform matrix size.",
+      "quantifiers": "There is an outer universal quantifier over real p. Both finite matrix test quantifiers are inside its negated consequent, so the witness can depend on p.",
+      "scope_and_credit": "The first part of Remark Three dot Eight poses the whole classification. The fixed Trureturing dossier gives the empty-set answer on that same interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper excludes the forward comparison through one third, including zero in its background result. One half belongs to the positive range. The target keeps only strictly positive parameters below one half.",
+      "clause": "norm-scope-and-known-ranges",
+      "conclusion": "Failure of the ratio criterion settles the universal forward comparison at each parameter in the interval. The paper already supplies the lower exclusion and the upper positive range.",
+      "definitions": "The ordering compares the norms of the two matrix means applied to the same matrix. The source identifies this universal assertion with positive definiteness of the forward ratio.",
+      "dependencies": "Section Three gives the equivalence, Proposition Three dot Seven proves the forward upper range, and the remark applies the cited monotonicity result for the lower exclusion.",
+      "hypotheses": "The source requires complex matrices of common size, with positive semidefinite S and T. The real parameter restriction in the target comes from the opening of Remark Three dot Eight.",
+      "nonvacuity": "Positive scalar inputs can realize arbitrary real sample differences through the exponential change of variables. The universal norm class and finite tests have instances in every positive size.",
+      "quantifiers": "The norm formulation quantifies over every finite dimension, both positive semidefinite matrices, the arbitrary complex matrix of the same size and every unitarily invariant norm.",
+      "scope_and_credit": "The background ranges are credited to the original discussion and its cited sources. The eta sample in the remark uses the reverse kernel and supplies no forward witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fca4374032ca9d7dba5755f41e4209433af7d8a82211e554a900ff94264687f0",
+  "repository": "lean4human/L4H-20261211-031711-4C35-LogarithmicMeanPowerMeanCriticalParameter",
+  "reviewer_operation": "site-review-HGWfpiwDGI8H8Q2LmIEyQB5j7xSAZarmFC-bpZzerrs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first part of Remark Three dot Eight asks for all positive real parameters below one half at which the logarithmic mean lies below the power mean under the paper’s norm order. Section One gives the scalar definitions, Section Three gives the finite positive semidefinite matrix criterion, and Proposition Three dot Seven computes the forward ratio. The anchored excerpts cover the full parameter interval, both branches of the kernel, the quantifiers of the test, the complex matrix predicate and the empty-set answer recorded in the fixed written solution. The known ranges explain the boundaries, and the two distinct related comparisons retain their own original coordinates.",
+  "source_digest": "800e6ff90a6b17089cc96303d89ff6c5f5af7143a2110f3b9fe038845c3261e6",
+  "target_id": "proposition"
+}
