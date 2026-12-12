@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped ComplexOrder
+
 def wishpool_target_prop : Prop :=
   let ratio : ℝ → ℝ → ℝ := fun p t =>
     if t = 0 then 1

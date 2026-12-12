@@ -36,6 +36,44 @@ Shigeru Furuichi and Mehdi Eghbali Amlashi, On bounds of logarithmic mean and me
 
 All powers in the real ratio are taken with the positive base \(\cosh(pt)\). The value at zero is the continuous value. In the equivalent norm formulation from Section 3, the inequality ranges over every finite matrix size, all positive semidefinite complex matrices \(S,T\), all complex matrices \(X\) of that size, and every unitarily invariant norm. The authors already exclude \(0<p\le\tfrac{1}{3}\) and prove the forward comparison for \(p\ge\tfrac{1}{2}\).
 
+## Source attribution
+
+Authors: Shigeru Furuichi, Mehdi Eghbali Amlashi
+
+Location: Section 3, Remark 3.8, part (i), page 13 of the second arXiv version of On bounds of logarithmic mean and mean inequality chain.
+
+Furuichi and Eghbali Amlashi posed the forward comparison and recorded the previously excluded range. The pinned Trureturing dossier gives a written solution for the whole requested interval by applying an imaginary-axis bound.
+
+Previous manuscript commit: `8c56f2fed0df53b39f5307f6939c2659a2769e3c`
+
+## 中文题面
+
+设 \(a,b\) 为正实数。记 \(L\) 为对数平均，\(B_p\) 为幂平均，亦称二项平均。
+$$
+L(a,b)=
+\begin{cases}
+\dfrac{a-b}{\log a-\log b},&a\ne b,\\
+a,&a=b,
+\end{cases}
+\qquad
+B_p(a,b)=
+\begin{cases}
+\left(\dfrac{a^p+b^p}{2}\right)^{1/p},&p\ne0,\\
+\sqrt{ab},&p=0.
+\end{cases}
+$$
+对称齐次平均 \(M,N\) 满足 \(M\preccurlyeq N\)，是指 \(t\mapsto M(e^{2t},1)/N(e^{2t},1)\) 在 \(\mathbb R\) 上正定。在 \(0<p<\tfrac{1}{2}\) 时，正向比较 \(L\preccurlyeq B_p\) 对应的比值为
+$$
+F_p(t)=
+\begin{cases}
+\dfrac{\sinh t}{t\,(\cosh(pt))^{1/p}},&t\ne0,\\
+1,&t=0.
+\end{cases}
+$$
+这里的正定性是指对每个 \(n\in\mathbb N\) 及任意实数 \(x_1,\ldots,x_n\)，复矩阵 \([F_p(x_j-x_i)]_{i,j=1}^{n}\) 都是半正定的。
+
+判定 \(0<p<\tfrac{1}{2}\) 内哪些实参数满足 \(L\preccurlyeq B_p\)。证明这个参数集合为空。等价地，对每个这样的 \(p\)，存在某个有限阶数和一组实采样点，使上述矩阵不是半正定的。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
