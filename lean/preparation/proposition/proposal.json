@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive real numbers \\(a,b\\), let \\(L\\) be the logarithmic mean and \\(B_p\\) the power mean, also called the binomial mean.\n$$\nL(a,b)=\n\\begin{cases}\n\\dfrac{a-b}{\\log a-\\log b},&a\\ne b,\\\\\na,&a=b,\n\\end{cases}\n\\qquad\nB_p(a,b)=\n\\begin{cases}\n\\left(\\dfrac{a^p+b^p}{2}\\right)^{1/p},&p\\ne0,\\\\\n\\sqrt{ab},&p=0.\n\\end{cases}\n$$\nFor symmetric homogeneous means \\(M,N\\), write \\(M\\preccurlyeq N\\) when \\(t\\mapsto M(e^{2t},1)/N(e^{2t},1)\\) is positive definite on \\(\\mathbb R\\). For \\(0<p<\\tfrac{1}{2}\\), the ratio in the direction \\(L\\preccurlyeq B_p\\) is\n$$\nF_p(t)=\n\\begin{cases}\n\\dfrac{\\sinh t}{t\\,(\\cosh(pt))^{1/p}},&t\\ne0,\\\\\n1,&t=0.\n\\end{cases}\n$$",
+      "id": "forward-ratio",
+      "lean_fragment": "  let ratio : ℝ → ℝ → ℝ := fun p t =>\n    if t = 0 then 1\n    else Real.sinh t / (t * Real.rpow (Real.cosh (p * t)) (1 / p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All powers in the real ratio are taken with the positive base \\(\\cosh(pt)\\). The value at zero is the continuous value.",
+      "id": "positive-base-and-zero",
+      "lean_fragment": "    if t = 0 then 1\n    else Real.sinh t / (t * Real.rpow (Real.cosh (p * t)) (1 / p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here positive definiteness means that \\([F_p(x_j-x_i)]_{i,j=1}^{n}\\), considered as a complex matrix, is positive semidefinite for every \\(n\\in\\mathbb N\\) and every \\(x_1,\\ldots,x_n\\in\\mathbb R\\).",
+      "id": "finite-matrix-criterion",
+      "lean_fragment": "    ¬ (∀ (n : ℕ) (x : Fin n → ℝ),\n      Matrix.PosSemidef (fun i j => (ratio p (x j - x i) : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine which real \\(p\\) with \\(0<p<\\tfrac{1}{2}\\) satisfy \\(L\\preccurlyeq B_p\\). Prove that none do. In finite-matrix terms, for each such \\(p\\) there exist a finite size and real sample points for which the matrix above fails to be positive semidefinite.",
+      "id": "parameter-domain-and-conclusion",
+      "lean_fragment": "  ∀ p : ℝ, 0 < p → p < (1 : ℝ) / 2 →\n    ¬ (∀ (n : ℕ) (x : Fin n → ℝ),\n      Matrix.PosSemidef (fun i j => (ratio p (x j - x i) : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the equivalent norm formulation from Section 3, the inequality ranges over every finite matrix size, all positive semidefinite complex matrices \\(S,T\\), all complex matrices \\(X\\) of that size, and every unitarily invariant norm. The authors already exclude \\(0<p\\le\\tfrac{1}{3}\\) and prove the forward comparison for \\(p\\ge\\tfrac{1}{2}\\).",
+      "id": "norm-scope-and-known-ranges",
+      "lean_fragment": "  ∀ p : ℝ, 0 < p → p < (1 : ℝ) / 2 →\n    ¬ (∀ (n : ℕ) (x : Fin n → ℝ),\n      Matrix.PosSemidef (fun i j => (ratio p (x j - x i) : ℂ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82ecccfc259f99b51253f2960335e823634456bb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the empty-set answer throughout the original open interval. For each real parameter strictly between zero and one half, some finite family of real samples gives a complex matrix for the forward ratio that fails positive semidefiniteness.",
+      "credit": "Shigeru Furuichi and Mehdi Eghbali Amlashi posed the classification in the first part of Remark Three dot Eight in the second arXiv version dated January eleven, two thousand twenty-four. The fixed Trureturing dossier gives the subsequent written solution for the entire interval using an imaginary-axis lower bound.",
+      "motivation": "The ordering of the logarithmic and power means under every unitarily invariant norm asks for a sharp threshold. The paper proves the forward ordering from one half upward and excludes the positive parameters through one third. The remaining parameters lie strictly between one third and one half.",
+      "statement": "For positive real numbers \\(a,b\\), let \\(L\\) be the logarithmic mean and \\(B_p\\) the power mean, also called the binomial mean.\n$$\nL(a,b)=\n\\begin{cases}\n\\dfrac{a-b}{\\log a-\\log b},&a\\ne b,\\\\\na,&a=b,\n\\end{cases}\n\\qquad\nB_p(a,b)=\n\\begin{cases}\n\\left(\\dfrac{a^p+b^p}{2}\\right)^{1/p},&p\\ne0,\\\\\n\\sqrt{ab},&p=0.\n\\end{cases}\n$$\nFor symmetric homogeneous means \\(M,N\\), write \\(M\\preccurlyeq N\\) when \\(t\\mapsto M(e^{2t},1)/N(e^{2t},1)\\) is positive definite on \\(\\mathbb R\\). For \\(0<p<\\tfrac{1}{2}\\), the ratio in the direction \\(L\\preccurlyeq B_p\\) is\n$$\nF_p(t)=\n\\begin{cases}\n\\dfrac{\\sinh t}{t\\,(\\cosh(pt))^{1/p}},&t\\ne0,\\\\\n1,&t=0.\n\\end{cases}\n$$\nHere positive definiteness means that \\([F_p(x_j-x_i)]_{i,j=1}^{n}\\), considered as a complex matrix, is positive semidefinite for every \\(n\\in\\mathbb N\\) and every \\(x_1,\\ldots,x_n\\in\\mathbb R\\).\n\nDetermine which real \\(p\\) with \\(0<p<\\tfrac{1}{2}\\) satisfy \\(L\\preccurlyeq B_p\\). Prove that none do. In finite-matrix terms, for each such \\(p\\) there exist a finite size and real sample points for which the matrix above fails to be positive semidefinite.",
+      "title": "Critical power-mean parameter for the logarithmic mean"
+    },
+    "zh": {
+      "contribution": "冻结命题表述原开放区间的空集答案。对每个严格介于零与二分之一之间的实参数，都有一组有限实采样点，使正向比值构成的复矩阵不满足半正定性。",
+      "credit": "Shigeru Furuichi 和 Mehdi Eghbali Amlashi 在二零二四年一月十一日发布的 arXiv 第二版第十三页评注三点八第一项提出参数分类问题。固定的 Trureturing 档案利用虚轴下界给出覆盖整个区间的后续书面解答。",
+      "motivation": "论文研究所有酉不变范数下对数平均与幂平均的顺序，旨在确定幂平均支配对数平均的临界参数。原作者已证明从二分之一开始的正向比较，并已排除从零以上到三分之一的参数。余下的参数严格介于三分之一与二分之一之间。",
+      "statement": "设 \\(a,b\\) 为正实数。记 \\(L\\) 为对数平均，\\(B_p\\) 为幂平均，亦称二项平均。\n$$\nL(a,b)=\n\\begin{cases}\n\\dfrac{a-b}{\\log a-\\log b},&a\\ne b,\\\\\na,&a=b,\n\\end{cases}\n\\qquad\nB_p(a,b)=\n\\begin{cases}\n\\left(\\dfrac{a^p+b^p}{2}\\right)^{1/p},&p\\ne0,\\\\\n\\sqrt{ab},&p=0.\n\\end{cases}\n$$\n对称齐次平均 \\(M,N\\) 满足 \\(M\\preccurlyeq N\\)，是指 \\(t\\mapsto M(e^{2t},1)/N(e^{2t},1)\\) 在 \\(\\mathbb R\\) 上正定。在 \\(0<p<\\tfrac{1}{2}\\) 时，正向比较 \\(L\\preccurlyeq B_p\\) 对应的比值为\n$$\nF_p(t)=\n\\begin{cases}\n\\dfrac{\\sinh t}{t\\,(\\cosh(pt))^{1/p}},&t\\ne0,\\\\\n1,&t=0.\n\\end{cases}\n$$\n这里的正定性是指对每个 \\(n\\in\\mathbb N\\) 及任意实数 \\(x_1,\\ldots,x_n\\)，复矩阵 \\([F_p(x_j-x_i)]_{i,j=1}^{n}\\) 都是半正定的。\n\n判定 \\(0<p<\\tfrac{1}{2}\\) 内哪些实参数满足 \\(L\\preccurlyeq B_p\\)。证明这个参数集合为空。等价地，对每个这样的 \\(p\\)，存在某个有限阶数和一组实采样点，使上述矩阵不是半正定的。",
+      "title": "对数平均与幂平均的临界参数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-031711-4C35-LogarithmicMeanPowerMeanCriticalParameter",
+  "review_scope": {
+    "boundary_cases": "Equal positive arguments give the common mean value. The kernel equals one at zero. Zero and one half are excluded as parameters, and one third is included. The empty sample matrix is positive semidefinite, and repeated points are allowed.",
+    "correspondence": {
+      "conclusion": "The admissible parameter set is empty. For each parameter in the requested interval, the positive definiteness test fails on some finite sample matrix.",
+      "correspondence": "The real forward ratio agrees with the frozen piecewise kernel, including its value at zero. The source norm comparison is equivalent to positive semidefiniteness of every finite sample matrix, and the Lean proposition negates that whole test at each parameter.",
+      "definitions": "Section One defines the two scalar means on positive real inputs, with their continuous cases. Section Three gives the positive definite ratio criterion. Proposition Three dot Seven computes the forward kernel.",
+      "hypotheses": "Every real parameter strictly between zero and one half is considered. The matrix criterion uses arbitrary finite natural sizes and arbitrary real sample tuples and tests positive semidefiniteness over the complex numbers.",
+      "reviewer": "site-review-HGWfpiwDGI8H8Q2LmIEyQB5j7xSAZarmFC-bpZzerrs",
+      "scope": "The target covers Remark Three dot Eight, part one, with the full interval stated in its opening sentence. Proposition Three dot Seven supplies the adjacent positive range. The comparison of the bridge mean with the logarithmic mean and the two-parameter Heron comparison are separate questions.",
+      "source_statement": "Section Three, Remark Three dot Eight, part one, asks when the logarithmic mean is below the power mean in the norm order for a positive real parameter strictly below one half."
+    },
+    "dependencies": "The source gives the norm-to-kernel equivalence in Section Three. Mathlib supplies the real powers, hyperbolic functions, complex coercion and positive semidefinite matrix predicate. ComplexOrder supplies the complex order used by the matrix predicate.",
+    "domains": "The means use positive real inputs. The kernel inputs and exponent parameter are real. The sample family is a real function on a finite natural index type and its matrix entries are complex scalar embeddings.",
+    "nonvacuity": "The open interval contains one quarter. Hyperbolic cosine is strictly positive on the real line and the zero branch defines the kernel at the removable point. A witness must come from a finite sample family and can depend on the parameter.",
+    "preparer": "site-publication-82ecccfc259f99b51253f2960335e823634456bb",
+    "reviewer": "site-review-HGWfpiwDGI8H8Q2LmIEyQB5j7xSAZarmFC-bpZzerrs",
+    "source_sha256": "800e6ff90a6b17089cc96303d89ff6c5f5af7143a2110f3b9fe038845c3261e6",
+    "target_digest": "5dd2d2a7e0a8d30096e4cd154972f37e64cd95d4440544fe2c2a35f8586d67aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shigeru Furuichi",
+      "Mehdi Eghbali Amlashi"
+    ],
+    "locator": "Section 3, Remark 3.8, part (i), page 13 of the second arXiv version of On bounds of logarithmic mean and mean inequality chain.",
+    "path": "README.md",
+    "prior_credit": "Furuichi and Eghbali Amlashi posed the forward comparison and recorded the previously excluded range. The pinned Trureturing dossier gives a written solution for the whole requested interval by applying an imaginary-axis bound.",
+    "revision": "82ecccfc259f99b51253f2960335e823634456bb",
+    "sha256": "800e6ff90a6b17089cc96303d89ff6c5f5af7143a2110f3b9fe038845c3261e6"
+  },
+  "source_digest": "800e6ff90a6b17089cc96303d89ff6c5f5af7143a2110f3b9fe038845c3261e6",
+  "sources": {
+    "README.md": {
+      "sha256": "800e6ff90a6b17089cc96303d89ff6c5f5af7143a2110f3b9fe038845c3261e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let ratio : ℝ → ℝ → ℝ := fun p t =>\n    if t = 0 then 1\n    else Real.sinh t / (t * Real.rpow (Real.cosh (p * t)) (1 / p))\n  ∀ p : ℝ, 0 < p → p < (1 : ℝ) / 2 →\n    ¬ (∀ (n : ℕ) (x : Fin n → ℝ),\n      Matrix.PosSemidef (fun i j => (ratio p (x j - x i) : ℂ)))\n",
+    "state": "preparing",
+    "target_digest": "5dd2d2a7e0a8d30096e4cd154972f37e64cd95d4440544fe2c2a35f8586d67aa"
+  },
+  "target_id": "proposition"
+}
